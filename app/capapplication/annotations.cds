@@ -1,15 +1,12 @@
 using CatalogService as service from '../../srv/cat-service';
 
 annotate CatalogService.PODetails with @(
-    // This annotation used to select all fields
     UI.SelectionFields : [
-        PO_ID,                                          // Purchase Order ID
-        PARTNER_GUID.COMPNAY_NAME,                      // Company Name
-        PARTNER_GUID.ADDRESS_GUID.COUNTRY,              // Country
-        GROSS_AMOUNT                                    // Gross Amount
+        PO_ID,
+        GROSS_AMOUNT,
+        PARTNER_GUID.COMPNAY_NAME,
+        PARTNER_GUID.ADDRESS_GUID.COUNTRY
     ],
-
-    // This annotation for the table and related data
     UI.LineItem : [
         {
             $Type : 'UI.DataField',
@@ -18,10 +15,6 @@ annotate CatalogService.PODetails with @(
         {
             $Type : 'UI.DataField',
             Value : PARTNER_GUID.COMPNAY_NAME
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : PARTNER_GUID.BP_ID
         },
         {
             $Type : 'UI.DataField',
@@ -33,13 +26,9 @@ annotate CatalogService.PODetails with @(
         },
         {
             $Type : 'UI.DataFieldForAction',
-            Label : 'Increase price',
             Action : 'CatalogService.increasedPrice',
+            Label : 'Increase Price',
             Inline : true
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : PARTNER_GUID.ADDRESS_GUID.countryDesc
         },
         {
             $Type : 'UI.DataField',
@@ -51,10 +40,18 @@ annotate CatalogService.PODetails with @(
             Value : OverallStatus,
             Criticality : OSCriticality
         },
+        {
+            $Type : 'UI.DataField',
+            Value : PARTNER_GUID.BP_ID
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : PARTNER_GUID.ADDRESS_GUID.COUNTRY
+        }
     ],
     UI.HeaderInfo : {
         TypeName : 'Purchase Order',
-        TypeNamePlural : 'PUrchase Orders',
+        TypeNamePlural : 'Purchase Orders',
         Title : {
             $Type : 'UI.DataField',
             Value : PO_ID
@@ -63,9 +60,8 @@ annotate CatalogService.PODetails with @(
             $Type : 'UI.DataField',
             Value : PARTNER_GUID.COMPNAY_NAME
         },
-        TypeImageUrl : 'https://tse3.mm.bing.net/th/id/OIP.a5R2YLNKjrP1XBjSbzM6HQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'
+        ImageUrl : 'https://tse4.mm.bing.net/th/id/OIP.lpUWv6qdLJQr9BzJuyBk4wHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3'
     },
-
     UI.Facets : [
         {
             $Type : 'UI.CollectionFacet',
@@ -74,23 +70,23 @@ annotate CatalogService.PODetails with @(
                 {
                     $Type : 'UI.ReferenceFacet',
                     Label : 'More Details',
-                    Target : '@UI.FieldGroup#MoreInfo'
+                    Target : '@UI.FieldGroup#MoreDetails'
                 },
                 {
                     $Type : 'UI.ReferenceFacet',
                     Label : 'Price Details',
-                    Target : '@UI.FieldGroup#PriceInfo'
-                },
+                    Target : '@UI.FieldGroup#AmountDetails'
+                }
+                
             ]
         },
         {
             $Type : 'UI.ReferenceFacet',
-            Label : 'Purchase items',
+            Label : 'Purchase Items',
             Target : 'Items/@UI.LineItem'
         }
     ],
-
-    UI.FieldGroup #MoreInfo : {
+    UI.FieldGroup #MoreDetails : {
         Data : [
             {
                 $Type : 'UI.DataField',
@@ -102,66 +98,70 @@ annotate CatalogService.PODetails with @(
             },
             {
                 $Type : 'UI.DataField',
-                Value : OverallStatus,
-                Criticality : OSCriticality
+                Label : 'Life Cycle Status',
+                Value : LifecycleStatus,
+                Criticality : LSCriticality
             },
             {
                 $Type : 'UI.DataField',
-                Value : LifecycleStatus,
-                Criticality : LSCriticality
+                Label : 'Overall Status',
+                Value : OverallStatus,
+                Criticality : OSCriticality
             }
         ]
     },
-
-    UI.FieldGroup #PriceInfo: {
+    UI.FieldGroup #AmountDetails : {
         Data : [
             {
                 $Type : 'UI.DataField',
-                Value : GROSS_AMOUNT,
+                Value : GROSS_AMOUNT
             },
             {
                 $Type : 'UI.DataField',
-                Value : NET_AMOUNT,
+                Value : NET_AMOUNT
             },
             {
                 $Type : 'UI.DataField',
-                Value : TAX_AMOUNT,
+                Value : TAX_AMOUNT
             },
             {
                 $Type : 'UI.DataField',
-                Value : CURRENCY_code,
+                Value : CURRENCY_code
             }
         ]
     }
 );
 
-annotate CatalogService.POItems with @( 
+annotate CatalogService.POItems with @(
     UI.LineItem : [
-        {
-            $Type : 'UI.DataField',
-            Value : PO_ITEMS_POS
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : PRODUCT_GUID_NODE_KEY
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : PRODUCT_GUID.DESCRIPTION
-
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : GROSS_AMOUNT
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : CURRENCY_code
-        },
+            {
+                $Type : 'UI.DataField',
+                Value : PO_ITEMS_POS
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : PRODUCT_GUID_NODE_KEY
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : GROSS_AMOUNT
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : NET_AMOUNT
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : TAX_AMOUNT
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : CURRENCY_code
+            }
     ],
     UI.HeaderInfo : {
-        TypeName : 'Purchase item',
-        TypeNamePlural : 'Purchase items',
+        TypeName : 'Purchase Item',
+        TypeNamePlural : 'Purchase Items',
         Title : {
             $Type : 'UI.DataField',
             Value : PO_ITEMS_POS,
@@ -170,87 +170,75 @@ annotate CatalogService.POItems with @(
     UI.Facets : [
         {
             $Type : 'UI.CollectionFacet',
-            Label : 'Purhcase item details',
+            Label: 'Purchase Item Details',
             Facets : [
                 {
                     $Type : 'UI.ReferenceFacet',
-                    Label : 'Purchase item data',
-                    Target : '@UI.FieldGroup#ItemData'
+                    Label : 'Amount details for purhcase item',
+                    Target : '@UI.FieldGroup#AmountItems'
                 },
                 {
                     $Type : 'UI.ReferenceFacet',
-                    Label : 'Product information',
-                    Target : '@UI.FieldGroup#ProductData'
+                    Label : 'Product Details',
+                    Target : '@UI.FieldGroup#ProductInfo'
                 }
-            ],
-        },
+            ]
+        }
     ],
-
-    UI.FieldGroup #ItemData : {
-        Label : 'Purchase item  data',
-        Data : [
-        {
-            $Type : 'UI.DataField',
-            Value : PO_ITEMS_POS
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : PRODUCT_GUID_NODE_KEY
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : PRODUCT_GUID.DESCRIPTION
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : GROSS_AMOUNT
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : NET_AMOUNT
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : TAX_AMOUNT
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : CURRENCY_code
-        },
-        ],
+    UI.FieldGroup #AmountItems : {
+        Data: [
+            {
+                $Type : 'UI.DataField',
+                Value : NODE_KEY
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : GROSS_AMOUNT
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : NET_AMOUNT
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : TAX_AMOUNT
+            }
+        ]
     },
-
-    UI.FieldGroup #ProductData : {
-        Label : 'Product Information',
-        Data : [
-        {
-            $Type : 'UI.DataField',
-            Value : PRODUCT_GUID.CATEGORY
-        },
-        {
-            $Type : 'UI.DataField',
-            Value :PRODUCT_GUID.PRICE
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : PRODUCT_GUID.WIDTH
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : PRODUCT_GUID.DEPTH
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : PRODUCT_GUID.HEIGHT
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : PRODUCT_GUID.SUPPLIER_GUID.COMPNAY_NAME
-        },
-        {
-            $Type : 'UI.DataField',
-            Value : PRODUCT_GUID.SUPPLIER_GUID.ADDRESS_GUID.COUNTRY
-        },
-        ],
-    },
+    UI.FieldGroup #ProductInfo : {
+        Data: [
+            {
+                $Type : 'UI.DataField',
+                Value : PRODUCT_GUID.DESCRIPTION
+            },
+            {
+                $Type : 'UI.DataField',
+                Value :  PRODUCT_GUID.CATEGORY
+            },
+            {
+                $Type : 'UI.DataField',
+                Value :  PRODUCT_GUID.DIM_UNIT
+            },
+            {
+                $Type : 'UI.DataField',
+                Value :  PRODUCT_GUID.PRICE
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : PRODUCT_GUID.HEIGHT
+            },
+            {
+                $Type : 'UI.DataField',
+                Value :  PRODUCT_GUID.WIDTH
+            },
+            {
+                $Type : 'UI.DataField',
+                Value :  PRODUCT_GUID.TYPE_CODE
+            },
+            {
+                $Type : 'UI.DataField',
+                Value :  PRODUCT_GUID.TAX_TARIF_CODE
+            }
+        ]
+    }
 );

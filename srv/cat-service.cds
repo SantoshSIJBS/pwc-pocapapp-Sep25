@@ -63,7 +63,7 @@ service CatalogService @(path: 'CatalogService') {
                 else 'Delivered'
             end as OverallStatus : String(20) @(title: '{i18n>OVERALL_STATUS}'),
             case OVERALL_STATUS
-                when 'N' then 3
+                when 'N' then 2
                 when 'P' then 2
                 when 'B' then 1
                 when 'R' then 1

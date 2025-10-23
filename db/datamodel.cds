@@ -129,7 +129,7 @@ context transaction {
             PARTNER_GUID     : Association to master.businesspartner @(title: '{i18n>PARTNER_GUID}');
             LIFECYCLE_STATUS : String(1)                             @(title: '{i18n>LIFECYCLE_STATUS}');
             OVERALL_STATUS   : String(1)                             @(title: '{i18n>OVERALL_STATUS}');
-            Items            : Association to many purchaseitems
+            Items            : Composition of many purchaseitems
                                    on Items.PARENT_KEY = $self;
     }
 
